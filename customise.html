@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5eee5">
+
+<title>Customise Your Order | ZAYRO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5eee5;
+  --panel: #fffaf4;
+  --panel-light: #eee3d6;
+  --espresso: #302219;
+  --espresso-light: #493529;
+  --cream: #f5eee5;
+  --muted: #88776a;
+  --accent: #b58b65;
+  --border: #e4d7c8;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--espresso);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--espresso);
+}
+
+.back-link {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--espresso);
+}
+
+.container {
+  width: min(900px, 90%);
+  margin: 45px auto 70px;
+}
+
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #e9dfd2;
+  color: var(--espresso-light);
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: .5px;
+}
+
+.page-heading h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 6vw, 50px);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--espresso);
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 30px;
+}
+
+.product-card img {
+  width: 95px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--panel-light);
+}
+
+.product-card h2 {
+  font-size: 17px;
+  margin-bottom: 5px;
+  color: var(--espresso);
+}
+
+.product-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PRODUCT OPTIONS */
+
+.custom-options {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.custom-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  letter-spacing: .5px;
+  color: var(--espresso);
+}
+
+.option-group {
+  margin-bottom: 27px;
+}
+
+.option-group h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.pill-options {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.pill {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 30px;
+  background: var(--panel-light);
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: .2s;
+  border: 1px solid transparent;
+}
+
+.pill input {
+  display: none;
+}
+
+.pill.active {
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.pill:hover {
+  background: var(--espresso-light);
+  color: var(--cream);
+}
+
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.radio-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--espresso);
+}
+
+.radio-options input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid #b8a99a;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.radio-options input:checked {
+  background: var(--espresso);
+  border-color: var(--espresso);
+}
+
+.radio-options input:checked::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--cream);
+  border-radius: 50%;
+  top: 6px;
+  left: 6px;
+}
+
+/* SELECTION SUMMARY */
+
+.selection-summary {
+  margin-top: 35px;
+  padding: 17px;
+  border-radius: 10px;
+  background: #f1e8dc;
+}
+
+.selection-summary h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  color: var(--espresso);
+}
+
+.selection-summary p {
+  color: var(--espresso-light);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 7px;
+}
+
+.selection-summary small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PRINT CUSTOMISATION */
+
+.print-section {
+  margin-top: 30px;
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.section-heading {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: var(--espresso);
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: var(--espresso);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background: #fbf7f1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--espresso);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 95px;
+}
+
+.field input[type="file"] {
+  padding: 11px;
+}
+
+.field input[type="file"]::file-selector-button {
+  background: var(--espresso);
+  color: var(--cream);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+#designPreview {
+  display: none;
+  margin-top: 12px;
+  max-width: 180px;
+  max-height: 180px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  object-fit: contain;
+  background: var(--panel-light);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 25px;
+}
+
+.submit-btn:hover {
+  background: var(--espresso-light);
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 18px;
+  line-height: 1.7;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  .container {
+    width: 92%;
+    margin-top: 30px;
+  }
+
+  .custom-options {
+    padding: 18px;
+  }
+
+  .print-section {
+    padding: 18px;
+  }
+
+  .pill-options {
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 11px 5px;
+    font-size: 13px;
+  }
+
+  .radio-options {
+    gap: 15px;
+  }
+
+  .radio-options label {
+    font-size: 14px;
+  }
+
+  .product-card img {
+    width: 78px;
+    height: 88px;
+  }
+}
+
+@media (max-width: 360px) {
+  .radio-options {
+    gap: 12px;
+  }
+
+  .radio-options label {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">ZAYRO</a>
+  <a href="index.html" class="back-link">← Back to website</a>
+</header>
+
+<main class="container">
+
+  <div class="page-heading">
+    <span class="eyebrow">MAKE IT YOURS</span>
+    <h1>Customise Your Piece.</h1>
+    <p>
+      Choose your fit, colour, size and print placement.
+      Create something that represents you.
+    </p>
+  </div>
+
+  <!-- SELECTED PRODUCT -->
+
+  <div class="product-card">
+    <img id="productImage" src="products/hoodie.jpg" alt="Selected ZAYRO product">
+    <div>
+      <h2 id="productName">ZAYRO Custom Hoodie</h2>
+      <p>Custom printed exclusively for you.</p>
+    </div>
+  </div>
+
+  <form id="customForm">
+
+    <!-- PRODUCT OPTIONS -->
+
+    <div class="custom-options">
+
+      <h2 class="custom-title">YOUR CUSTOM ORDER</h2>
+
+      <div class="option-group">
+        <h3>Choose your fit</h3>
+
+        <div class="pill-options">
+          <label class="pill active">
+            <input type="radio" name="fit" value="Oversized" checked>
+            Oversized
+          </label>
+
+          <label class="pill">
+            <input type="radio" name="fit" value="Regular">
+            Regular
+          </label>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h3>Choose your colour</h3>
+
+        <div class="pill-options">
+          <label class="pill active">
+            <input type="radio" name="colour" value="Black" checked>
+            Black
+          </label>
+
+          <label class="pill">
+            <input type="radio" name="colour" value="White">
+            White
+          </label>
+
+          <label class="pill">
+            <input type="radio" name="colour" value="Beige">
+            Beige
+          </label>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h3>Choose your size</h3>
+
+        <div class="radio-options">
+          <label><input type="radio" name="size" value="S" checked> S</label>
+          <label><input type="radio" name="size" value="M"> M</label>
+          <label><input type="radio" name="size" value="L"> L</label>
+          <label><input type="radio" name="size" value="XL"> XL</label>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h3>Print placement</h3>
+
+        <div class="radio-options">
+          <label><input type="radio" name="placement" value="Front" checked> Front</label>
+          <label><input type="radio" name="placement" value="Back"> Back</label>
+          <label><input type="radio" name="placement" value="Front + Back"> Front + Back</label>
+        </div>
+      </div>
+
+      <div class="selection-summary">
+        <h3>Your selection</h3>
+        <p id="selectionText">Oversized / Black / S / Front</p>
+        <small>Your selections will be included in your order request.</small>
+      </div>
+
+    </div>
+
+    <!-- PRINT CUSTOMISATION -->
+
+    <section class="print-section">
+
+      <h2 class="section-heading">Your Print Design</h2>
+
+      <p class="section-description">
+        Choose a ZAYRO design concept or upload your own artwork.
+        Every order must include a custom print.
+      </p>
+
+      <div class="field">
+        <label for="customerName">Your name *</label>
+        <input
+          type="text"
+          id="customerName"
+          placeholder="Enter your name"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="printOption">Choose your print option *</label>
+
+        <select id="printOption" required>
+          <option value="">Select an option</option>
+          <option value="My Own Design">Upload my own design</option>
+        </select>
+      </div>
+
+      <div class="field hidden" id="zayroDesignField">
+        <label for="designConcept">Choose a design concept *</label>
+
+        <select id="designConcept">
+          <option value="">Choose a concept</option>
+          <option value="Abstract Typography">Abstract Typography</option>
+          <option value="Minimal Graphic">Minimal Graphic</option>
+          <option value="Geometric Artwork">Geometric Artwork</option>
+          <option value="Creative Illustration">Creative Illustration</option>
+          <option value="Custom Text Print">Custom Text Print</option>
+        </select>
+
+        <p class="note">
+          Final artwork and design availability will be confirmed with you.
+        </p>
+      </div>
+
+      <div class="field hidden" id="uploadField">
+        <label for="designFile">Upload your artwork *</label>
+
+        <input
+          type="file"
+          id="designFile"
+          accept="image/*"
+        >
+
+        <img id="designPreview" alt="Your uploaded design preview">
+
+        <p class="note">
+          Upload an image of your design. After opening WhatsApp,
+          send the original image file in the chat as well.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="printDetails">Additional print instructions (optional)</label>
+
+        <textarea
+          id="printDetails"
+          placeholder="Describe your design, text, preferred placement or other instructions..."
+        ></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        CONTINUE TO WHATSAPP →
+      </button>
+
+      <p class="footer-note">
+        Your order request will be sent through WhatsApp.
+        Price and final design details will be confirmed before ordering.
+      </p>
+
+    </section>
+
+  </form>
+
+</main>
+
+<footer>
+  ZAYRO — Wear Your Identity. Define Your Style.
+</footer>
+
+<script>
+
+// REPLACE WITH YOUR ZAYRO WHATSAPP NUMBER
+// Include country code 91, without + or spaces.
+
+const WHATSAPP_NUMBER = "919612823264";
+
+// PRODUCT DETAILS
+
+const products = {
+  "1": {
+    name: "ZAYRO Custom Hoodie",
+    image: "products/hoodie.jpg"
+  },
+
+  "2": {
+    name: "ZAYRO Custom Oversized Tee",
+    image: "products/oversized-tee.jpg"
+  },
+
+  "3": {
+    name: "ZAYRO Custom T-Shirt",
+    image: "products/tshirt.jpg"
+  }
+};
+
+// GET PRODUCT FROM URL
+
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("product");
+const selectedProduct = products[productId];
+
+if (selectedProduct) {
+  document.getElementById("productName").textContent = selectedProduct.name;
+  document.getElementById("productImage").src = selectedProduct.image;
+}
+
+// GET RADIO VALUES
+
+function getValue(name) {
+  const selected = document.querySelector(
+    `input[name="${name}"]:checked`
+  );
+
+  return selected ? selected.value : "";
+}
+
+// LIVE SELECTION SUMMARY
+
+function updateSelection() {
+  const fit = getValue("fit");
+  const colour = getValue("colour");
+  const size = getValue("size");
+  const placement = getValue("placement");
+
+  document.getElementById("selectionText").textContent =
+    `${fit} / ${colour} / ${size} / ${placement}`;
+}
+
+// UPDATE PILL STYLES
+
+document.querySelectorAll('.custom-options input[type="radio"]').forEach(input => {
+  input.addEventListener("change", () => {
+
+    document.querySelectorAll(".pill").forEach(pill => {
+      pill.classList.remove("active");
+    });
+
+    document.querySelectorAll(".pill input:checked").forEach(checked => {
+      checked.closest(".pill").classList.add("active");
+    });
+
+    updateSelection();
+  });
+});
+
+// PRINT OPTION TOGGLE
+
+const printOption = document.getElementById("printOption");
+const zayroDesignField = document.getElementById("zayroDesignField");
+const uploadField = document.getElementById("uploadField");
+const designConcept = document.getElementById("designConcept");
+const designFile = document.getElementById("designFile");
+
+printOption.addEventListener("change", function() {
+
+  zayroDesignField.classList.add("hidden");
+  uploadField.classList.add("hidden");
+
+  designConcept.required = false;
+  designFile.required = false;
+
+  if (this.value === "ZAYRO Print Design") {
+    zayroDesignField.classList.remove("hidden");
+    designConcept.required = true;
+  }
+
+  if (this.value === "My Own Design") {
+    uploadField.classList.remove("hidden");
+    designFile.required = true;
+  }
+});
+
+// IMAGE PREVIEW
+
+designFile.addEventListener("change", function() {
+
+  const preview = document.getElementById("designPreview");
+  const file = this.files[0];
+
+  if (!file) {
+    preview.style.display = "none";
+    preview.src = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image file.");
+    this.value = "";
+    preview.style.display = "none";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    preview.src = event.target.result;
+    preview.style.display = "block";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// WHATSAPP ORDER REQUEST
+
+document.getElementById("customForm").addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  if (!selectedProduct) {
+    alert("Please select a product from the ZAYRO website first.");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const fit = getValue("fit");
+  const colour = getValue("colour");
+  const size = getValue("size");
+  const placement = getValue("placement");
+
+  const printType = printOption.value;
+  const concept = designConcept.value;
+  const details = document.getElementById("printDetails").value.trim();
+
+  if (!name || !printType) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  if (printType === "ZAYRO Print Design" && !concept) {
+    alert("Please select a ZAYRO design concept.");
+    return;
+  }
+
+  if (printType === "My Own Design" && !designFile.files.length) {
+    alert("Please upload your design.");
+    return;
+  }
+
+  if (
+    WHATSAPP_NUMBER === "91XXXXXXXXXX" ||
+    !/^\d+$/.test(WHATSAPP_NUMBER)
+  ) {
+    alert("Please add your actual WhatsApp number in the website code first.");
+    return;
+  }
+
+  const fileName = designFile.files.length
+    ? designFile.files[0].name
+    : "Not applicable";
+
+  const message = `
+Hello ZAYRO! I would like to place a custom order.
+
+CUSTOMER DETAILS
+Name: ${name}
+
+PRODUCT
+${selectedProduct.name}
+
+PRODUCT CUSTOMISATION
+Fit: ${fit}
+Colour: ${colour}
+Size: ${size}
+Print Placement: ${placement}
+
+PRINT DETAILS
+Print Option: ${printType}
+Design Concept: ${concept || "Own uploaded artwork"}
+Uploaded File: ${fileName}
+
+Additional Instructions:
+${details || "None"}
+
+Please share the final price and confirm the design before proceeding.
+
+Thank you!
+  `.trim();
+
+  const whatsappURL =
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.location.href = whatsappURL;
+
+});
+
+// INITIAL SUMMARY
+
+updateSelection();
+
+</script>
+
+</body>
+</html>

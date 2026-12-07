@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F5F0">
+<title>ZAYRO — Wear Your Identity. Define Your Style.</title>
+<meta name="description" content="Custom printed hoodies, oversized tees and T-shirts by ZAYRO.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --espresso:#30231F;
+  --cream:#E9DFD2;
+  --taupe:#A88F78;
+  --paper:#F8F5F0;
+  --muted:#81756C;
+  --line:#DED5CB;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--paper);
+  color:var(--espresso);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a { color:inherit; text-decoration:none; }
+button { font:inherit; cursor:pointer; }
+img { display:block; max-width:100%; }
+
+.container {
+  width:88%;
+  max-width:1250px;
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,245,240,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+
+.navbar {
+  height:74px;
+  width:88%;
+  max-width:1250px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:39px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span { color:var(--taupe); }
+
+.nav-links {
+  display:flex;
+  gap:34px;
+  list-style:none;
+}
+
+.nav-links a {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+}
+
+.nav-links a:hover { color:var(--taupe); }
+
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  color:var(--espresso);
+  font-size:23px;
+}
+
+.mobile-menu {
+  display:none;
+  padding:12px 6% 20px;
+  border-top:1px solid var(--line);
+}
+
+.mobile-menu a {
+  display:block;
+  padding:13px 0;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* SHARED STYLES */
+
+.eyebrow {
+  color:var(--taupe);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.5px;
+}
+
+.section-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(48px,6vw,72px);
+  line-height:.95;
+  font-weight:800;
+  margin-top:12px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:48px;
+  padding:0 24px;
+  border:1px solid var(--espresso);
+  background:var(--espresso);
+  color:var(--paper);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  transition:.2s;
+}
+
+.btn:hover {
+  background:transparent;
+  color:var(--espresso);
+}
+
+/* HERO */
+
+.hero {
+  min-height:620px;
+  height:78vh;
+  max-height:790px;
+  display:flex;
+  align-items:center;
+  color:var(--paper);
+  background:
+    linear-gradient(90deg,rgba(35,25,21,.88),rgba(35,25,21,.25)),
+    url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1800')
+    center/cover;
+}
+
+.hero-content {
+  width:88%;
+  max-width:1250px;
+  margin:auto;
+}
+
+.hero .eyebrow { color:#D4C1AE; }
+
+.hero h1 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(90px,14vw,165px);
+  line-height:.79;
+  font-weight:900;
+  margin:28px 0;
+}
+
+.hero h1 span {
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--paper);
+}
+
+.hero p {
+  max-width:390px;
+  color:#E6DDD5;
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:28px;
+}
+
+.hero .btn {
+  background:var(--paper);
+  color:var(--espresso);
+  border-color:var(--paper);
+}
+
+.hero .btn:hover {
+  background:transparent;
+  color:var(--paper);
+}
+
+/* PRODUCTS */
+
+.shop-section { padding:100px 0; }
+
+.shop-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:40px;
+}
+
+.shop-heading .description { max-width:310px; }
+
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+}
+
+.product-card { min-width:0; }
+
+.product-image {
+  position:relative;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:var(--cream);
+  cursor:pointer;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s;
+}
+
+.product-card:hover .product-image img {
+  transform:scale(1.04);
+}
+
+.product-tag {
+  position:absolute;
+  top:14px;
+  left:14px;
+  padding:8px 10px;
+  background:var(--paper);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.product-info { padding-top:15px; }
+
+.product-info h3 {
+  font-size:14px;
+  font-weight:700;
+}
+
+.product-info p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:6px;
+}
+
+.product-price {
+  font-size:12px;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.view-product {
+  margin-top:14px;
+  padding:10px 0;
+  background:none;
+  border:0;
+  border-bottom:1px solid var(--taupe);
+  color:var(--espresso);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* BRAND MESSAGE */
+
+.statement {
+  padding:105px 6%;
+  background:var(--espresso);
+  color:var(--paper);
+  text-align:center;
+}
+
+.statement h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(58px,10vw,112px);
+  line-height:.9;
+  margin-top:20px;
+}
+
+.statement h2 span {
+  color:transparent;
+  -webkit-text-stroke:1px var(--cream);
+}
+
+.statement p {
+  max-width:450px;
+  margin:22px auto 0;
+  color:#CFC0B3;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* ABOUT */
+
+.about-section { padding:100px 0; }
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-image {
+  width:100%;
+  height:470px;
+  object-fit:cover;
+}
+
+.about-text .description { margin:20px 0; }
+
+/* FOOTER */
+
+footer {
+  padding:55px 0 22px;
+  background:#251B17;
+  color:var(--paper);
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:45px;
+}
+
+.footer-about p {
+  max-width:300px;
+  margin-top:15px;
+  color:#B9AAA0;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.footer-column h4 {
+  margin-bottom:18px;
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.footer-column a {
+  display:block;
+  margin:13px 0;
+  color:#B9AAA0;
+  font-size:11px;
+}
+
+.footer-column a:hover { color:white; }
+
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding-top:20px;
+  border-top:1px solid #493B35;
+  color:#A99A90;
+  font-size:10px;
+}
+
+/* PRODUCT POPUP */
+
+.product-modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:300;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(25,17,14,.8);
+}
+
+.product-modal.active { display:flex; }
+
+.modal-content {
+  position:relative;
+  width:min(850px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  padding:30px;
+  background:var(--paper);
+}
+
+.modal-close {
+  position:absolute;
+  top:10px;
+  right:17px;
+  z-index:2;
+  border:0;
+  background:none;
+  color:var(--espresso);
+  font-size:30px;
+}
+
+.modal-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+}
+
+.modal-image {
+  min-height:370px;
+  background:var(--cream);
+}
+
+.modal-image img {
+  width:100%;
+  height:100%;
+  min-height:370px;
+  object-fit:cover;
+}
+
+.modal-info h2 {
+  margin:15px 0 8px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:43px;
+  line-height:1;
+}
+
+.modal-category {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.modal-price {
+  margin-top:18px;
+  font-size:14px;
+  font-weight:800;
+}
+
+.modal-info .description { margin:22px 0; }
+.modal-info .btn { width:100%; }
+
+body.modal-open { overflow:hidden; }
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .navbar { height:67px; }
+  .nav-links { display:none; }
+  .menu-btn { display:block; }
+
+  .hero {
+    min-height:560px;
+    height:74vh;
+    background-position:58% center;
+  }
+
+  .hero h1 { font-size:clamp(78px,15vw,120px); }
+
+  .shop-section,.about-section { padding:75px 0; }
+
+  .shop-heading {
+    display:block;
+    margin-bottom:28px;
+  }
+
+  .shop-heading .description { margin-top:14px; }
+
+  .products-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:28px 14px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .about-image { height:350px; }
+
+  .footer-grid {
+    grid-template-columns:1fr 1fr;
+    gap:30px 15px;
+  }
+
+  .footer-about { grid-column:1/-1; }
+
+  .modal-grid {
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .modal-image,.modal-image img {
+    min-height:240px;
+    max-height:300px;
+  }
+}
+
+@media(max-width:430px) {
+  .container,.hero-content { width:90%; }
+
+  .logo { font-size:35px; }
+
+  .hero { min-height:520px; }
+  .hero h1 { font-size:76px; }
+
+  .section-title { font-size:49px; }
+
+  .product-info h3 { font-size:12px; }
+
+  .statement { padding:80px 5%; }
+
+  .footer-bottom {
+    flex-direction:column;
+    line-height:1.7;
+  }
+
+  .modal-content { padding:20px; }
+  .modal-info h2 { font-size:36px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#" class="logo">ZAYRO<span>.</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#shop">SHOP</a></li>
+      <li><a href="#about">ABOUT</a></li>
+    </ul>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="toggleMenu()">HOME</a>
+    <a href="#shop" onclick="toggleMenu()">SHOP</a>
+    <a href="#about" onclick="toggleMenu()">ABOUT</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">CUSTOM PRINTED CLOTHING.</div>
+
+    <h1>
+      WEAR<br>
+      YOUR
+      <span>IDENTITY.</span>
+    </h1>
+
+    <p>
+      Turn your ideas into wearable designs.
+      Create something that represents you.
+    </p>
+
+    <a href="#shop" class="btn">EXPLORE CUSTOM PRINTS →</a>
+  </div>
+</section>
+
+<section class="shop-section" id="shop">
+  <div class="container">
+
+    <div class="shop-heading">
+      <div>
+        <div class="eyebrow">THE ZAYRO COLLECTION</div>
+        <h2 class="section-title">MADE TO BE YOURS.</h2>
+      </div>
+
+      <p class="description">
+        Choose your favourite fit, select a print
+        and make it personal.
+      </p>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+  </div>
+</section>
+
+<section class="statement">
+  <div class="eyebrow">YOUR IDEAS. YOUR EXPRESSION.</div>
+
+  <h2>
+    CREATE IT.<br>
+    <span>WEAR IT.</span>
+  </h2>
+
+  <p>
+    From creative graphics to personalised artwork,
+    turn your imagination into something you can wear.
+  </p>
+</section>
+
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <img
+        class="about-image"
+        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000"
+        alt="Custom printed clothing">
+
+      <div class="about-text">
+        <div class="eyebrow">ABOUT ZAYRO</div>
+
+        <h2 class="section-title">
+          YOUR IDEAS.<br>
+          OUR PRINTS.
+        </h2>
+
+        <p class="description">
+          ZAYRO is built around creativity, individuality
+          and personal expression.
+        </p>
+
+        <p class="description">
+          We turn creative concepts, graphics and personal
+          artwork into custom printed clothing. Every design
+          starts with an idea — yours.
+        </p>
+
+        <p class="description">
+          Wear Your Identity. Define Your Style.
+        </p>
+
+        <a href="#shop" class="btn">EXPLORE CUSTOM PRINTS →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="logo">ZAYRO<span>.</span></a>
+        <p>
+          Wear Your Identity. Define Your Style.
+          Custom printed clothing made for personal expression.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About us</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <a href="mailto:YOUR_EMAIL_HERE">Email us</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ZAYRO. ALL RIGHTS RESERVED.</span>
+      <span>WEAR YOUR IDENTITY. DEFINE YOUR STYLE.</span>
+    </div>
+
+  </div>
+</footer>
+
+<div class="product-modal" id="productModal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+
+    <button class="modal-close" onclick="closeProduct()" aria-label="Close">×</button>
+
+    <div class="modal-grid">
+      <div class="modal-image">
+        <img id="detailImage" src="" alt="Selected product">
+      </div>
+
+      <div class="modal-info">
+        <div class="eyebrow">ZAYRO / PRODUCT DETAILS</div>
+
+        <h2 id="detailName"></h2>
+        <p class="modal-category" id="detailCategory"></p>
+        <div class="modal-price" id="detailPrice"></div>
+
+        <p class="description">
+          Choose a ZAYRO print or upload your own artwork.
+          Every order is made with a printed design.
+        </p>
+
+        <button class="btn" onclick="goToCustomise()">
+          CUSTOMISE THIS PRODUCT →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+// PRODUCT DATABASE
+// Add your actual product prices when finalised.
+
+const PRODUCTS = [
+  {
+    id:"1",
+    name:"ZAYRO Printed Hoodie",
+    category:"Hoodie",
+    fit:"Relaxed Fit",
+    price:0,
+    image:"products/hoodie.jpg",
+    label:"CUSTOM PRINTED"
+  },
+  {
+    id:"2",
+    name:"ZAYRO Printed Oversized Tee",
+    category:"Oversized Tee",
+    fit:"Oversized Fit",
+    price:0,
+    image:"products/oversized-tee.jpg",
+    label:"CUSTOM PRINTED"
+  },
+  {
+    id:"3",
+    name:"ZAYRO Printed T-Shirt",
+    category:"Regular T-Shirt",
+    fit:"Regular Fit",
+    price:0,
+    image:"products/tshirt.jpg",
+    label:"CUSTOM PRINTED"
+  }
+];
+
+// DISPLAY PRODUCTS
+
+const productsGrid = document.getElementById("productsGrid");
+
+function displayProducts() {
+  productsGrid.innerHTML = PRODUCTS.map(product => `
+    <article class="product-card">
+      <div class="product-image" onclick="openProduct('${product.id}')">
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <span class="product-tag">${product.label}</span>
+      </div>
+
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p>${product.fit}</p>
+
+        <div class="product-price">
+          ${product.price > 0 ? "₹" + product.price : "PRICE COMING SOON"}
+        </div>
+
+        <button class="view-product" onclick="openProduct('${product.id}')">
+          VIEW PRODUCT →
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+displayProducts();
+
+// PRODUCT DETAILS
+
+let selectedProduct = null;
+
+function openProduct(id) {
+  selectedProduct = PRODUCTS.find(product => product.id === id);
+  if (!selectedProduct) return;
+
+  document.getElementById("detailName").textContent = selectedProduct.name;
+  document.getElementById("detailCategory").textContent =
+    selectedProduct.category + " / " + selectedProduct.fit;
+
+  document.getElementById("detailImage").src = selectedProduct.image;
+
+  document.getElementById("detailPrice").textContent =
+    selectedProduct.price > 0
+      ? "₹" + selectedProduct.price
+      : "PRICE COMING SOON";
+
+  document.getElementById("productModal").classList.add("active");
+  document.body.classList.add("modal-open");
+}
+
+function closeProduct() {
+  document.getElementById("productModal").classList.remove("active");
+  document.body.classList.remove("modal-open");
+}
+
+function closeModalOutside(event) {
+  if (event.target.id === "productModal") closeProduct();
+}
+
+// OPEN SEPARATE CUSTOMISATION PAGE
+
+function goToCustomise() {
+  if (!selectedProduct) return;
+
+  window.location.href =
+    "customise.html?product=" + encodeURIComponent(selectedProduct.id);
+}
+
+// MOBILE MENU
+
+function toggleMenu() {
+  const menu = document.getElementById("mobileMenu");
+  menu.style.display =
+    menu.style.display === "block" ? "none" : "block";
+}
+
+</script>
+
+</body>
+</html>
